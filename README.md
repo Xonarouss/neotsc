@@ -2,7 +2,6 @@
   <img src="https://raw.githubusercontent.com/Xonarouss/neotsc/main/public/neotsc-logo.png" alt="NeoTSC" width="340" />
 </p>
 
-<h1 align="center">NeoTSC</h1>
 
 <p align="center">
   <strong>Train Simulator Classic, rebuilt for modern systems.</strong><br/>
