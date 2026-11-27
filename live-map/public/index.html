@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoTSC Live Map — Live Train Tracker</title>
+    <meta name="description" content="Real-time NeoTSC live train radar and route telemetry map." />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <!-- Top-left Brand Card (ElevateX layout adapted in NeoTSC blue) -->
+    <div class="hud-top-left">
+      <a href="https://neotsc.com/" class="brand-pill" title="Back to neotsc.com">
+        <img src="/logo.png" alt="NeoTSC" />
+        <div>
+          <div class="brand-name">NEOTSC</div>
+          <div class="brand-sub">Live Map 0.1</div>
+        </div>
+      </a>
+      <div class="layer-bar">
+        <button type="button" class="on" data-layer="dark">Dark</button>
+        <button type="button" data-layer="sat">Satellite</button>
+        <button type="button" data-layer="osm">Street</button>
+        <label class="rail-check" title="Show OpenRailwayMap railway lines">
+          <input type="checkbox" id="toggle-rails" checked />
+          <span>Rails</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Top-right Live Telemetry Status Pill -->
+    <div class="hud-top-right">
+      <div class="mode-switch" id="mode-switch">
+        <button type="button" data-mode="auto" class="on">Auto</button>
+        <button type="button" data-mode="live">Live Only</button>
+        <button type="button" data-mode="preview">Demo Fleet</button>
+      </div>
+      <div class="live-pill">
+        <span class="pulse-dot" id="live-dot"></span>
+        <span class="live-count" id="train-count">0 trains</span>
+        <span class="sep">|</span>
+        <span class="clock" id="utc-clock">--:--:--Z</span>
+      </div>
+    </div>
+
+    <!-- Right-side Inspector Drawer -->
+    <aside class="inspector hidden" id="inspector" aria-label="Selected train details">
+      <div class="insp-head">
+        <div class="insp-title-row">
+          <span class="service-badge" id="d-service">IC 3554</span>
+          <span class="demo-tag" id="d-demo-tag">PREVIEW</span>
+        </div>
+        <button type="button" class="close-btn" id="close-inspector" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="photo-box" id="photo-box">
+        <div class="photo-fallback" id="photo-fallback">
+          <svg viewBox="0 -960 960 960" width="48" height="48" fill="currentColor" aria-hidden="true">
+            <path d="M480-840q166 0 243 34t77 108v418q0 35-14 64t-42 46v50q0 17-11.5 28.5T704-80q-17 0-28.5-11.5T664-120v-40H296v40q0 17-11.5 28.5T256-80q-17 0-28.5-11.5T216-120v-50q-28-17-42-46t-14-64v-418q0-74 77-108t243-34Z" />
+          </svg>
+          <span>Searching Wikimedia photo…</span>
+        </div>
+        <img id="d-photo" alt="Selected train photo" />
+        <div class="photo-overlay">
+          <span id="d-credit">Wikimedia Commons</span>
+        </div>
+      </div>
+
+      <div class="route-progress-card">
+        <div class="endpoints">
+          <div class="ep left">
+            <div class="code" id="d-orig-code">HDR</div>
+            <div class="name" id="d-orig-name">Den Helder</div>
+          </div>
+          <div class="arrow-mid">&#8594;</div>
+          <div class="ep right">
+            <div class="code" id="d-dest-code">AMF</div>
+            <div class="name" id="d-dest-name">Amersfoort</div>
+          </div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-fill" id="d-progress-bar" style="width: 45%"></div>
+          <div class="pbar-dot" id="d-progress-dot" style="left: 45%"></div>
+        </div>
+        <div class="pbar-meta">
+          <span id="d-departed">Departed 18:10</span>
+          <span id="d-eta">28m remaining</span>
+        </div>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-row">
+          <div class="spec"><label>Unit / Consist</label><b id="d-unit">-</b></div>
+          <div class="spec right"><label>Train Type</label><b id="d-type">-</b></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec"><label>Livery</label><b id="d-livery">-</b></div>
+          <div class="spec right"><label>Category</label><b id="d-category">-</b></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec"><label>Speed</label><b class="hl-blue" id="d-speed">0 km/h</b></div>
+          <div class="spec right"><label>Line Speed Limit</label><b id="d-limit">140 km/h</b></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec"><label>Heading</label><b id="d-heading">0°</b></div>
+          <div class="spec right"><label>Signal Aspect</label><b class="hl-green" id="d-signal">Green</b></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec"><label>Elevation</label><b id="d-elev">0 m</b></div>
+          <div class="spec right"><label>Punctuality</label><b id="d-delay">On time</b></div>
+        </div>
+        <div class="spec-full">
+          <label>Route</label>
+          <b id="d-route">-</b>
+        </div>
+        <div class="spec-full">
+          <label>Driver in Cab</label>
+          <b id="d-driver">-</b>
+        </div>
+        <div class="spec-full">
+          <label>Simulator</label>
+          <b id="d-sim">-</b>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Empty Live State Notice -->
+    <div class="empty-live hidden" id="empty-live">
+      <span>No active live drivers streaming right now. Switch to <b>Demo Fleet</b> above to preview, or enable <b>Live Tracking</b> in NeoTSC Settings.</span>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script type="module" src="/app.js?v=3"></script>
+  </body>
+</html>

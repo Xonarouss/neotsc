@@ -1,0 +1,50 @@
+:root {
+  --ifm-color-primary: #0095ff;
+  --ifm-color-primary-dark: #0085e6;
+  --ifm-color-primary-darker: #007dd9;
+  --ifm-color-primary-darkest: #0067b3;
+  --ifm-color-primary-light: #1aa0ff;
+  --ifm-color-primary-lighter: #2ea8ff;
+  --ifm-color-primary-lightest: #5cbcff;
+  --ifm-font-family-base: Inter, ui-sans-serif, system-ui, sans-serif;
+  --ifm-heading-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  --ifm-code-font-size: 92%;
+  --ifm-footer-background-color: #101216;
+}
+
+[data-theme="dark"] {
+  --ifm-color-primary: #38bdf8;
+  --ifm-color-primary-dark: #1db3f7;
+  --ifm-color-primary-darker: #0faef6;
+  --ifm-color-primary-darkest: #0790cf;
+  --ifm-color-primary-light: #53c7f9;
+  --ifm-color-primary-lighter: #61ccf9;
+  --ifm-color-primary-lightest: #8adbfb;
+  --ifm-background-color: #111317;
+  --ifm-background-surface-color: #181b21;
+  --ifm-navbar-background-color: #0e1014;
+  --ifm-footer-background-color: #0e1014;
+  --ifm-toc-border-color: #2c313c;
+  --ifm-hr-border-color: #2c313c;
+}
+
+.navbar__logo {
+  height: 2rem;
+}
+
+.theme-doc-markdown > h1:first-child {
+  letter-spacing: -0.035em;
+}
+
+.theme-doc-markdown .alert {
+  border-left-width: 4px;
+}
+
+.footer {
+  --ifm-footer-padding-vertical: 1rem;
+  border-top: 1px solid #242933;
+}
+
+.footer__links {
+  margin-bottom: 0.5rem;
+}
