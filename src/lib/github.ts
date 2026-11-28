@@ -112,6 +112,30 @@ export function untrusted(text: string) {
   return t.innerHTML;
 }
 
+export async function issues(state: "open" | "closed" | "all" = "open"): Promise<Issue[]> {
+  const all: Issue[] = [];
+  for (let page = 1; ; page++) {
+    const batch = await gh<Issue[]>(
+      `issues?state=${state}&per_page=100&page=${page}`
+    );
+    // GitHub issues endpoint also returns pull requests — filter them out
+    all.push(...batch.filter((i) => !i.pull_request));
+    if (batch.length < 100) return all;
+  }
+}
+
+export async function issue(n: number): Promise<Issue> {
+  return gh<Issue>(`issues/${n}`);
+}
+
+export async function issueComments(n: number): Promise<Comment[]> {
+  return gh<Comment[]>(`issues/${n}/comments?per_page=100`);
+}
+
+export async function issueLabels(): Promise<Label[]> {
+  return gh<Label[]>("labels?per_page=100");
+}
+
 export function ago(iso: string) {
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
   for (const [n, unit] of [
