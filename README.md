@@ -70,6 +70,7 @@ NeoTSC is **free and open-source** under the [GNU AGPL v3.0](LICENSE) license, a
 
 - **[NeoOmsi](https://neoomsi.com/)** — Website design template, documentation site design, and open-source UI architecture. Huge thanks to the NeoOmsi team.
 - **[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)** — Optional avatar character pack (MIT).
+- **TS Passenger Announcements (TSA)** (by bartbrinkman) — Optional read-only runtime integration and phrasing compatibility for Dutch & multilingual passenger announcements.
 
 ---
 
