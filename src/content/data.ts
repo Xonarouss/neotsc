@@ -3,7 +3,7 @@ export const DOCS_SITE = "https://docs.neotsc.com";
 export const MAP_SITE = "https://map.neotsc.com";
 export const GITHUB = "https://github.com/Xonarouss/neotsc";
 export const REPO = "Xonarouss/neotsc";
-export const DISCORD = "#";
+export const DISCORD = "https://discord.gg/ybUPCytdhx";
 
 export const DOCS = [
   {

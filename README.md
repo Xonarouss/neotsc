@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://neotsc.com"><img src="https://img.shields.io/badge/website-neotsc.com-0095ff?style=flat-square" alt="Website" /></a>
   <a href="https://github.com/Xonarouss/neotsc"><img src="https://img.shields.io/badge/github-Xonarouss%2Fneotsc-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+  <a href="https://discord.gg/ybUPCytdhx"><img src="https://img.shields.io/badge/Discord-Join%20NeoTSC-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Join NeoTSC Discord" /></a>
   <a href="https://github.com/Xonarouss/neotsc/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-green?style=flat-square" alt="License: AGPL-3.0" /></a>
   <a href="https://buymeacoffee.com/xonarous"><img src="https://img.shields.io/badge/☕-Buy%20me%20a%20coffee-ffdd00?style=flat-square&labelColor=000" alt="Buy me a coffee" /></a>
 </p>

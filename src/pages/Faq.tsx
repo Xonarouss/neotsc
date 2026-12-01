@@ -71,7 +71,12 @@ export function Faq() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <p className="text-[16px] text-muted">
             Something missing? Ask on{" "}
-            <a className="link" href={DISCORD}>
+            <a
+              className="link"
+              href={DISCORD}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Discord
             </a>{" "}
             or{" "}

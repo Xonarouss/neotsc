@@ -3,6 +3,7 @@ import wordmark from "../../assets/logos/neotsc-logo.png";
 import wordmarkLight from "../../assets/logos/neotsc-logo-light.png";
 import { DEMOS } from "../components/demos";
 import { HOME_FAQ } from "../content/faq";
+import { DISCORD } from "../content/data";
 import { docPath, url } from "../lib/routes";
 import { Icon, PlatformIcon } from "../components/icons";
 import { mountRoad } from "../gl/road";
@@ -86,7 +87,7 @@ const STOPS: [string, string, string, boolean?][] = [
   ["Download", "Windows (Coming soon)", "#", true],
   ["User guide", "Setup, controls and options", docPath("USER_GUIDE")],
   ["Releases", "Changelogs and version history", url("/releases/")],
-  ["Discord", "Join the community", "#", true],
+  ["Discord", "Join the community", DISCORD],
 ];
 
 const SHEEN =

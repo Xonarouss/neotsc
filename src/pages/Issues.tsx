@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { GITHUB } from "../content/data";
+import { DISCORD, GITHUB } from "../content/data";
 import {
   ago,
   issue,
@@ -190,8 +190,9 @@ export function Issues() {
             Report an issue on GitHub
           </a>
           <a
-            href="#"
-            onClick={(e) => e.preventDefault()}
+            href={DISCORD}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-secondary gap-1.5 px-4 py-2 text-[15px]"
           >
             Get help on Discord
