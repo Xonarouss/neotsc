@@ -54,15 +54,14 @@ This repo is the **website source** for [neotsc.com](https://neotsc.com) — a p
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
-NeoTSC is **free and open-source** under the [AGPL-3.0](LICENSE). Contributions are very welcome!
+NeoTSC is **free and open-source** under the [GNU AGPL v3.0](LICENSE) license, and community contributions — from bug fixes to clean-room DLC compatibility adapters — are warmly welcome!
 
-- Found a bug? [Open an issue](https://github.com/Xonarouss/neotsc/issues)
-- Want to improve something? Fork the repo, make your changes, and open a pull request
-- Have ideas or feedback? Drop them in the issues — everything is on the table
+> **Want to contribute?** Please refer to our full [Contribution & DLC Compatibility Guide on docs.neotsc.com](https://docs.neotsc.com/contributing/) for step-by-step instructions, technical architecture details, and copyright rules.
 
-There are no gatekeepers here. If it makes the sim better, it belongs.
+- **Read-only runtime, zero payware bundling:** Contributors may write clean-room Rust adapters against their own legally installed local Train Simulator Classic (`RailWorks\Assets\` & `Content\`), but **never** commit, copy, or redistribute any proprietary `.GeoPcDx`, `.TgPcDx`, `.bin`, `.ap`, audio, or `.lua`/`.out` files.
+- **Guides in this repo:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/contributing.md](docs/contributing.md), or open an issue / pull request on [Xonarouss/neotsc](https://github.com/Xonarouss/neotsc).
 
 ---
 

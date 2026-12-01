@@ -127,6 +127,9 @@ const Footer = () => (
         <a className="hover:text-ink" href={docPath("COMPATIBILITY")}>
           Compatibility
         </a>
+        <a className="hover:text-ink" href={docPath("CONTRIBUTING")}>
+          Contributing
+        </a>
         <a className="hover:text-ink" href={docPath("SERVER")}>
           Dedicated server
         </a>

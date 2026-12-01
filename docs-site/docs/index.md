@@ -15,6 +15,7 @@ It mounts your existing Steam/RailWorks `Assets/` and `Content/` directories—i
 - **Players:** [User guide](/player/user-guide/) · [Controls & RailDriver](/player/controls/) · [Options & Graphics](/player/options/) · [Multiplayer](/player/multiplayer/)
 - **Route & Content Creators:** [Routes & Track Tiles](/creators/map-creators/) · [Lua 5.0 & Plugins](/creators/lua-plugins/) · [Shared Assets](/creators/shared-assets/)
 - **Compatibility:** [Rolling stock & Route compatibility](/compatibility/)
+- **Contributors:** [Contributing & DLC Compatibility](/contributing/)
 - **Hosting:** [Dedicated multiplayer server](/server/)
 
 :::info Legal installation required

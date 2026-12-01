@@ -25,6 +25,12 @@ export const DOCS = [
     source: "compatibility.md",
   },
   {
+    file: "CONTRIBUTING",
+    path: "/contributing/",
+    title: "Contributing & DLC compatibility",
+    source: "contributing.md",
+  },
+  {
     file: "SERVER",
     path: "/server/",
     title: "Dedicated server",

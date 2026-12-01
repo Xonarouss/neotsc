@@ -78,6 +78,7 @@ const config = {
           items: [
             { label: "Player guide", to: "/player/user-guide/" },
             { label: "Compatibility", to: "/compatibility/" },
+            { label: "Contributing", to: "/contributing/" },
             { label: "Dedicated server", to: "/server/" },
           ],
         },

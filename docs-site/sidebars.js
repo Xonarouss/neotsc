@@ -34,5 +34,10 @@ module.exports = {
       label: "Compatibility",
       items: ["compatibility"],
     },
+    {
+      type: "category",
+      label: "Contributing",
+      items: ["contributing"],
+    },
   ],
 };
