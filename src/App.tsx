@@ -15,7 +15,7 @@ import { Roadmap } from "./pages/Roadmap";
 import { TelemetryPrivacy } from "./pages/TelemetryPrivacy";
 import { Terms } from "./pages/Terms";
 import { BASE, docPath, navigate, url, type Route } from "./lib/routes";
-import { DOCS_SITE, GITHUB, MAP_SITE } from "./content/data";
+import { DISCORD, DOCS_SITE, GITHUB, MAP_SITE } from "./content/data";
 import { headTags, meta } from "./lib/seo";
 import { useTheme } from "./lib/theme";
 
@@ -27,7 +27,7 @@ const NAV: [string, string, string | undefined, boolean?][] = [
   ["Releases", url("/releases/"), "/releases"],
   ["Issues", url("/issues/"), "/issues"],
   ["GitHub", GITHUB, undefined, false],
-  ["Discord", "#", undefined, true],
+  ["Discord", DISCORD, undefined, false],
 ];
 
 function Header({ path }: { path: string }) {
@@ -161,7 +161,12 @@ const Footer = () => (
         >
           GitHub
         </a>
-        <a className="hover:text-ink" href="#" onClick={(e) => e.preventDefault()}>
+        <a
+          className="hover:text-ink"
+          href={DISCORD}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Discord
         </a>
       </nav>
