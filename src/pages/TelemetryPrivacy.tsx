@@ -42,7 +42,7 @@ function LockIcon() {
 function ClockBadge() {
   return (
     <span
-      className="grid size-9 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-400"
+      className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-500/15 text-[var(--brand-end)]"
       aria-hidden="true"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-5">
@@ -81,7 +81,7 @@ export function TelemetryPrivacy() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <section className="rounded-xl border border-line bg-[var(--card)] p-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-amber-500 text-neutral-950">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-middle)] text-[var(--brand-foreground)]">
               <Icon name="check" size={16} />
             </span>
             <h2 className="text-xl font-semibold">What a report contains</h2>
@@ -89,7 +89,7 @@ export function TelemetryPrivacy() {
           <ul className="mt-5 space-y-3 text-[15px] leading-snug text-muted">
             {CONTAINS_ITEMS.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <span className="mt-0.5 shrink-0 text-amber-400">
+                <span className="mt-0.5 shrink-0 text-[var(--brand-end)]">
                   <Icon name="check" size={17} />
                 </span>
                 <span>{item}</span>

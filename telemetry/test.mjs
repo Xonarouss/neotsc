@@ -181,16 +181,16 @@ test("stores a valid Schema 3 summary without storing the caller IP", async () =
 
   assert.equal(response.status, 204);
   assert.equal(h.inserted.length, 1);
-  assert.equal(h.inserted[0][1], "0.4.0-nightly.g5005a6fc");
+  assert.equal(h.inserted[0][1], EXAMPLE_REPORT.game_version);
   const stored = JSON.parse(h.inserted[0][2]);
   assert.equal(stored.schema, 3);
-  assert.equal(stored.frame.p95_ms, 19.5);
-  assert.equal(stored.build.profile, "release");
-  assert.equal(stored.platform.cpu, "AMD Ryzen 7 7800X3D 8-Core Processor");
-  assert.equal(stored.gpu.vram_mb, 12288);
-  assert.equal(stored.display.window_mode, "fullscreen");
-  assert.equal(stored.hitches.size_buckets["33_50ms"], 2);
-  assert.equal(stored.scene.vehicles_avg, 18.2);
+  assert.equal(stored.frame.p95_ms, EXAMPLE_REPORT.frame.p95_ms);
+  assert.equal(stored.build.profile, EXAMPLE_REPORT.build.profile);
+  assert.equal(stored.platform.cpu, EXAMPLE_REPORT.platform.cpu);
+  assert.equal(stored.gpu.adapter, EXAMPLE_REPORT.gpu.adapter);
+  assert.equal(stored.display.window_mode, EXAMPLE_REPORT.display.window_mode);
+  assert.equal(stored.hitches.size_buckets["33_50ms"], EXAMPLE_REPORT.hitches.size_buckets["33_50ms"]);
+  assert.equal(stored.scene.vehicles_avg, EXAMPLE_REPORT.scene.vehicles_avg);
   assert.equal(h.inserted[0].length, 3);
 });
 
